@@ -1,225 +1,412 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+:root {
+  --bg-blue: #4da6ff; /* Matches your sketch background */
+  --dark-blue: #2c3e50;
+  --text-color: #fff;
+  --box-bg: rgba(255, 255, 255, 0.15);
+  --stack-color-base: #bdc3c7; /* Grayish base */
+  --stack-color-hover: #ecf0f1;
+  --stack-color-active: #f1c40f; /* Yellow highlight */
 }
 
-body {
-  background-color: #212529;
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-blue);
+  color: var(--text-color);
+  overflow-x: hidden;
 }
 
-@media (max-width: 768px) {
-  /* Adjust styles for smaller screens */
-  .profile-section {
-    /* Modify layout for smaller screens */
-    /* change from a grid to a column layout */
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Center content horizontally */
-  }
-
-  .profile-img {
-    /*  max-width: 100% to prevent image overflow */
-    max-width: 100%;
-    height: auto; /* Maintain aspect ratio */
-  }
-
-
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.profile-section {
+/* --- Header Styling --- */
+.main-header {
+  padding: 1rem 2rem;
+  background: rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-list li {
+  cursor: pointer;
+  font-weight: 600;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nav-list li:hover {
+  color: var(--dark-blue);
+}
+
+.nav-list li.active-link {
+  border-bottom: 2px solid var(--text-color);
+}
+
+.tech-nav .special-link {
+    background: rgba(255,255,255,0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+
+/* --- Main Grid Layout --- */
+.main-grid {
+  flex-grow: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 20px;
+  padding: 2rem;
+  gap: 2rem;
+  /* Ensure stack doesn't overlap on small screens */
+  flex-wrap: wrap; 
 }
 
-.profile-img {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  margin-right: 20px;
-  border: 3px solid #333;
-}
-
-.textbox {
+.content-box {
   flex: 1;
+  min-width: 250px;
+  max-width: 400px;
+  min-height: 400px;
+  background: var(--box-bg);
+  border: 3px solid var(--dark-blue);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+.content-box h2 {
+    border-bottom: 2px solid var(--dark-blue);
+    padding-bottom: 10px;
+}
+
+.content-box p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Center column container for stack + cards */
+.center-column {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 20px;
 }
 
-.own-text {
-  width: 100%;
-  padding: 10px;
-  margin-top: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  width: 80%;
-  margin-left: auto;
-  margin-right: auto;
+.stack-wrapper {
+  flex: 0 0 auto; /* Don't grow or shrink */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10; 
+}
+/* --- ISOMETRIC STACK CSS MAGIC --- */
+
+:root {
+  /* New variables for block dimension and colors */
+  --block-size: 220px; /* Increased from 180px */
+  --block-thickness: 50px; /* Increased from 35px */
+  --block-top-color: #e0e0e0;
+  --block-side-1-color: #bdbdbd; /* Slightly darker */
+  --block-side-2-color: #9e9e9e; /* Darkest */
+  
+  --active-top-color: #fff176; /* Yellow */
+  --active-side-1-color: #ffd54f;
+  --active-side-2-color: #ffb300;
+  --stack-gap: 85px; /* Increased to accommodate thicker blocks */
 }
 
-
-.contact-info {
-  margin-top: 20px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  /*center box*/
-  margin-left: auto;
-  margin-right: auto;
-  min-width: 60%;
+.stack-container {
+    perspective: 2000px; /* Adjusted perspective for better 3D view */
+    width: 350px; /* Increased width */
+    height: 550px; /* Taller container for the thicker stack */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Align to bottom to push stack lower */
+    margin-top: 60px; /* Push stack lower on the page */
+    padding-bottom: 20px;
 }
 
-.contact-info h3 {
+.isometric-stack {
+    position: relative;
+    width: var(--block-size);
+    height: var(--block-size);
+    /* Adjusted rotation to see sides better */
+    transform: rotateX(55deg) rotateZ(45deg);
+    transform-style: preserve-3d;
+}
+
+/* The main element is the TOP face of the block */
+.stack-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--block-top-color);
+    /* A subtle border for the top edge */
+    border: 1px solid rgba(255,255,255,0.4); 
+    cursor: pointer;
+    transition: all 0.3s ease-out;
+    transform-style: preserve-3d; /* Important for children to be in 3D */
+}
+
+/* --- Creating the 3D Block Sides --- */
+
+/* Front-Left Side Face */
+.stack-layer::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: var(--block-thickness);
+    background: var(--block-side-1-color);
+    transform-origin: top;
+    transform: rotateX(-90deg);
+    transition: inherit;
+}
+
+/* Front-Right Side Face */
+.stack-layer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: var(--block-thickness);
+    height: 100%;
+    background: var(--block-side-2-color);
+    transform-origin: left;
+    transform: rotateY(90deg);
+    transition: inherit;
+}
+
+/* --- Positioning text on the side --- */
+.layer-text {
+    position: absolute;
+    /* Place it on the Front-Left face location */
+    top: 100%; 
+    left: 0;
+    width: 100%;
+    height: var(--block-thickness);
+    /* Match orientation of that face */
+    transform-origin: top;
+    transform: rotateX(-90deg) translateZ(1px);
+    
+    /* Styling the text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-weight: 700;
+    font-size: 1.2rem; /* Increased font size for larger blocks */
+    text-shadow: 0 1px 1px rgba(255,255,255,0.3);
+    backface-visibility: hidden; /* Prevents flickering */
+    pointer-events: none; /* Ensure text doesn't interfere with clicks */
+    z-index: 10; /* Ensure text appears above the side face */
+}
+
+/* --- Stacking & Hover Effects --- */
+
+/* Define the Z-space gap between blocks */
+/* Should be at least the block thickness to not overlap */
+
+/* Positioning layers */
+.layer-devops   { transform: translateZ(calc(3 * var(--stack-gap))); z-index: 4; }
+.layer-backend  { transform: translateZ(calc(2 * var(--stack-gap))); z-index: 3; }
+.layer-db       { transform: translateZ(calc(1 * var(--stack-gap))); z-index: 2; }
+.layer-frontend { transform: translateZ(0px);                        z-index: 1; }
+
+/* Hover: Pop up the block */
+.stack-layer:hover {
+    transform: translateZ(calc(var(--z-pos) + 20px)) !important;
+}
+/* Need to set the base Z-pos for hover to work correctly */
+.layer-devops:hover   { --z-pos: calc(3 * var(--stack-gap)); }
+.layer-backend:hover  { --z-pos: calc(2 * var(--stack-gap)); }
+.layer-db:hover       { --z-pos: calc(1 * var(--stack-gap)); }
+.layer-frontend:hover { --z-pos: 0px; }
+
+
+/* --- Active State Styling --- */
+
+/* Change colors of all faces when active */
+.stack-layer.active {
+    background: var(--active-top-color);
+    /* Pop up a bit more and stay there */
+    transform: translateZ(calc(var(--z-pos-active) + 30px)) !important;
+}
+.layer-devops.active   { --z-pos-active: calc(3 * var(--stack-gap)); }
+.layer-backend.active  { --z-pos-active: calc(2 * var(--stack-gap)); }
+.layer-db.active       { --z-pos-active: calc(1 * var(--stack-gap)); }
+.layer-frontend.active { --z-pos-active: 0px; }
+
+
+.stack-layer.active::before {
+    background: var(--active-side-1-color);
+}
+
+.stack-layer.active::after {
+    background: var(--active-side-2-color);
+}
+
+/* === NEW STYLES FOR ENHANCED PORTFOLIO === */
+
+/* Expanded content box for timeline */
+.content-box.expanded {
+  max-width: 500px;
+  min-height: 500px;
+  overflow-y: auto;
+}
+
+/* Education Cards */
+.education-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edu-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.edu-icon {
+  font-size: 2.5rem;
+  display: block;
   margin-bottom: 10px;
-  font-size: 18px;
 }
 
-.homepage-content {
+.edu-card h3 {
+  margin: 0 0 5px 0;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.edu-school {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 5px 0;
+  font-weight: 500;
+}
+
+.edu-year {
+  background: rgba(44, 62, 80, 0.8);
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  margin: 5px 0;
+}
+
+.edu-focus {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  margin: 10px 0 0 0;
+  font-style: italic;
+}
+
+/* Thesis Highlights */
+.thesis-content p {
+  margin-bottom: 15px;
+}
+
+.thesis-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.thesis-highlights li {
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid #f1c40f;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.thesis-highlights li:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+/* Stack Legend */
+.stack-legend {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.legend-hint {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
   text-align: center;
 }
 
-.homepage-content h1 {
-  border-bottom: 1px solid #ddd;
-  padding: 10px;
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .main-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .center-column {
+    order: -1; /* Move stack to top on mobile */
+    width: 100%;
+    max-width: 500px;
+  }
+  
+  .content-box {
+    max-width: 100%;
+    width: 100%;
+    min-height: auto;
+  }
+  
+  .content-box.expanded {
+    max-width: 100%;
+  }
 }
 
-
-.skills-content {
-  padding: 20px;
-}
-
-.skill-table {
-  margin-bottom: 30px;
-}
-
-h2 {
-  margin-bottom: 20px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 8px 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-
-.skill-name {
-  width: 150px; /* Adjust width as needed */
-  padding: 8px;
-}
-.skill-description {
-  padding: 8px;
-}
-
-h3 {
-  margin-bottom: 10px;
-}
-
-h3.Beginner {
-  color: #ff7f7f;
-  /* Adjust color */
-}
-
-h3.Intermediate {
-  color: #ffbf7f;
-  /* Adjust color */
-}
-
-h3.Advanced {
-  color: #7fbfff;
-  /* Adjust color */
-}
-
-.experience-content {
-  padding: 20px;
-}
-
-.job {
-  margin-left: auto;
-  margin-right: auto;
-  width: 80%;
-  margin-bottom: 30px;
-  border: 1px solid #ccc;
-  padding: 15px;
-  border-radius: 5px;
-
-}
-
-.job h3 {
-  margin-top: 0;
-  margin-bottom: 5px;
-}
-
-.job p {
-  margin: 5px 0;
-}
-
-.job ul {
-  margin-top: 10px;
-  padding-left: 20px;
-}
-
-.job ul li {
-  list-style-type: disc;
-}
-
-.other-content {
-  padding: 20px;
-}
-
-.section {
-  margin-bottom: 20px;
-  border-bottom: 1px solid #ccc;
-  padding-bottom: 20px;
-}
-
-.section:last-child {
-  border-bottom: none;
-  /* Remove bottom border from the last section */
-}
-
-.section h3 {
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-.section p {
-  margin: 5px 0;
-}
-
-.section ul {
-  padding-left: 20px;
-}
-
-.section ul li {
-  list-style-type: disc;
-  margin-bottom: 5px;
-}
-
-.left-aligned-list ul {
-  text-align: left;
-}
-
-a {
-text-decoration: none;
-color: #FFFFFF8C;
-}
-
-.education-box {
-  margin-top: 20px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  max-width: 100%; /* Or a specific width like max-width: 400px; */
-  overflow-x: auto; /* Enable horizontal scrolling if needed */
+@media (max-width: 768px) {
+  .center-column {
+    transform: scale(0.85);
+  }
+  
+  .main-header nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .nav-hint {
+    display: none;
+  }
 }

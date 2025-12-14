@@ -1,0 +1,144 @@
+/* Cloud Badges Styles */
+.cloud-badges-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.badges-section {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.badges-title {
+  color: #fff;
+  margin: 0 0 15px 0;
+  font-size: 1rem;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 10px;
+}
+
+/* Certifications Grid */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.badge-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  transition: all 0.3s ease;
+  animation: badgePop 0.4s ease backwards;
+  animation-delay: calc(var(--index) * 0.1s);
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.badge-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.15) 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cert-badge {
+  background: linear-gradient(135deg, #ff9500 0%, #ff5e3a 100%);
+}
+
+.badge-icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.badge-name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.badge-provider {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.7rem;
+  margin-top: 4px;
+}
+
+/* Services Cloud */
+.services-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.service-tag {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+  animation: tagSlide 0.3s ease backwards;
+  animation-delay: calc(var(--index) * 0.05s);
+  cursor: default;
+}
+
+@keyframes tagSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.service-tag:hover {
+  transform: scale(1.1);
+}
+
+/* Category Colors */
+.service-tag.aws {
+  background: linear-gradient(135deg, #ff9900 0%, #ff6600 100%);
+}
+
+.service-tag.azure {
+  background: linear-gradient(135deg, #0078d4 0%, #00bcf2 100%);
+}
+
+.service-tag.gcp {
+  background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+}
+
+.service-tag.devops {
+  background: linear-gradient(135deg, #326ce5 0%, #00d4aa 100%);
+}
+
+.service-tag.api {
+  background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+}
+
+.service-tag.database {
+  background: linear-gradient(135deg, #00b894 0%, #55efc4 100%);
+}
